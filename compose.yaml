@@ -1,0 +1,18 @@
+services:
+    node:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        volumes:
+            - "./:/app"
+        networks:
+            - esv
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.node.rule=Host(`www.esv.localhost`)"
+            - "traefik.http.routers.node.entrypoints=web"
+            - "traefik.http.services.node.loadbalancer.server.port=3000"
+
+networks:
+    esv:
+        external: true
